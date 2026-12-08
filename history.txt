@@ -1,0 +1,455 @@
+    1  gh auth login
+    2  gh auth setup-git
+    3  git config --global user.name "x00228337jeffery"
+    4  git config --global user.email "x00228337@mytudublin.ie"
+    5  export ME=x00228337jeffery
+    6  export COLLAB=jefferyebose
+    7  gh auth status
+    8  gh repo create lab6 --public --add-readme
+    9  gh repo view lab6 --json name,visibility,url
+   10  gh api -X PUT repos/$ME/lab6/collaborators/$COLLAB -f permission=push
+   11  gh api repos/$ME/lab6/invitations --jq '.[].invitee.login'
+   12  gh auth login
+   13  export COLLAB_TOKEN=$(gh auth token --user $COLLAB)
+   14  gh auth switch --user $ME
+   15  gh auth status
+   16  cd
+   17  git clone https://$COLLAB:$COLLAB_TOKEN@github.com/$ME/lab6.git collab-test
+   18  cd collab-test
+   19  git checkout -b collab-test
+   20  echo "collab was here" > collab.txt
+   21  git add collab.txt
+   22  git commit -m "collab push test"
+   23  git push origin collab-test
+   24  git push origin --delete collab-test
+   25  cd ~ && rm -rf collab-test
+   26  200~gh api -X DELETE repos/$ME/lab6/collaborators/$COLLAB
+   27  gh api -X DELETE repos/$ME/lab6/collaborators/$COLLAB
+   28  gh api repos/$ME/lab6/collaborators --jq '.[].login'
+   29  cd
+   30  git clone https://$COLLAB:$COLLAB_TOKEN@github.com/$ME/lab6.git collab-test
+   31  cd collab-test
+   32  git checkout -b collab-test2
+   33  echo "should fail" > fail.txt
+   34  git add fail.txt
+   35  git commit -m "should fail"
+   36  git push origin collab-test2
+   37  cd ~ && rm -rf collab-test
+   38  gh issue create --repo $ME/lab6   --title "create helloworld echo file"   --body "echo hello Pearse from lab6"   --assignee @me   --label enhancement
+   39  gh issue create --repo $ME/lab6   --title "create helloworld echo file"   --body "echo hello Pearse from lab6"   --assignee @me   --label enhancement
+   40  gh issue list --repo $ME/lab6
+   41  cd
+   42  git clone https://github.com/$ME/lab6.git
+   43  cd lab6
+   44  git checkout -b Q12345
+   45  cat > q1.sh <<'EOF'
+   46  cat > q1.sh <<'EOF'
+   47  #!/bin/bash
+   48  gh repo create lab6 --public --add-readme
+   49  gh repo view lab6 --json name,visibility,url
+   50  EOF
+   51  cat > q2.sh <<'EOF'
+   52  #!/bin/bash
+   53  ME=$1; COLLAB=$2
+   54  gh api -X PUT repos/$ME/lab6/collaborators/$COLLAB -f permission=push
+   55  gh api repos/$ME/lab6/invitations --jq '.[].invitee.login'
+   56  EOF
+   57  cat > q3.sh <<'EOF'
+   58  #!/bin/bash
+   59  ME=$1; COLLAB=$2
+   60  gh api repos/$ME/lab6/invitations --jq '.[].invitee.login'
+   61  gh api repos/$ME/lab6/collaborators --jq '.[].login'
+   62  git clone https://$COLLAB:$COLLAB_TOKEN@github.com/$ME/lab6.git collab-test
+   63  cd collab-test
+   64  git checkout -b collab-test
+   65  echo "collab was here" > collab.txt
+   66  git add collab.txt && git commit -m "collab push test"
+   67  git push origin collab-test
+   68  git push origin --delete collab-test
+   69  cd .. && rm -rf collab-test
+   70  EOF
+   71  cat > q4.sh <<'EOF'
+   72  #!/bin/bash
+   73  ME=$1; COLLAB=$2
+   74  gh api -X DELETE repos/$ME/lab6/collaborators/$COLLAB
+   75  gh api repos/$ME/lab6/collaborators --jq '.[].login'
+   76  git clone https://$COLLAB:$COLLAB_TOKEN@github.com/$ME/lab6.git collab-test
+   77  cd collab-test
+   78  git checkout -b collab-test2
+   79  echo "should fail" > fail.txt
+   80  git add fail.txt && git commit -m "should fail"
+   81  git push origin collab-test2
+   82  cd .. && rm -rf collab-test
+   83  EOF
+   84  cat > q5.sh <<'EOF'
+   85  #!/bin/bash
+   86  ME=$1
+   87  gh issue create --repo $ME/lab6 \
+   88    --title "create helloworld echo file" \
+   89    --body "echo hello Pearse from lab6" \
+   90    --assignee @me --label enhancement
+   91  gh issue list --repo $ME/lab6
+   92  EOF
+   93  chmod +x q*.sh
+   94  ls
+   95  git add q1.sh q2.sh q3.sh q4.sh q5.sh
+   96  git commit -m "Add lab6 answers q1-q5"
+   97  git push -u origin Q12345
+   98  git branch -a
+   99  gh pr merge Q12345 --repo $ME/lab6 --merge
+  100  gh pr view Q12345 --repo $ME/lab6 --json state
+  101  echo "ME=$ME"
+  102  git branch -a
+  103  git status
+  104  gh pr list --repo $ME/lab6 --state all
+  105  gh auth status
+  106  gh auth switch --user x00228337jeffery
+  107  gh pr create --repo $ME/lab6 --base main --head Q12345   --title "Merge Q12345 into main"   --body "Adds lab6 answers q1-q5"
+  108  gh pr list --repo $ME/lab6
+  109  gh pr merge Q12345 --repo $ME/lab6 --merge
+  110  gh pr view Q12345 --repo $ME/lab6 --json state
+  111  export ME=x00228337jeffery
+  112  export COLLAB=jefferyebose
+  113  cd ~/lab6
+  114  gh auth status
+  115  git checkout main
+  116  git pull origin main
+  117  git status
+  118  ls
+  119  git log --oneline -5
+  120  cd ~/lab6
+  121  git checkout main
+  122  git pull origin main
+  123  ls
+  124  cat > q7.sh <<'EOF'
+  125  #!/bin/bash
+  126  ME=$1
+  127  gh pr create --repo $ME/lab6 --base main --head Q12345 \
+  128    --title "Merge Q12345 into main" --body "Adds lab6 answers q1-q5"
+  129  gh pr list --repo $ME/lab6
+  130  EOF
+  131  cat > q8.sh <<'EOF'
+  132  #!/bin/bash
+  133  ME=$1
+  134  gh pr merge Q12345 --repo $ME/lab6 --merge
+  135  gh pr view Q12345 --repo $ME/lab6 --json state
+  136  EOF
+  137  chmod +x q7.sh q8.sh
+  138  git add q7.sh q8.sh
+  139  git commit -m "Add lab6 answers q7-q8"
+  140  git push origin main
+  141  git fetch
+  142  git ls-tree --name-only origin/main
+  143  git ls-tree --name-only origin/Q12345
+  144  git log --oneline --graph --all
+  145  gh issue list --repo $ME/lab6
+  146  gh issue close 2 --repo $ME/lab6
+  147  git config --global user.name "x00228337jeffery"
+  148  git config --global user.email "x00228337@mytudublin.ie"
+  149  git auth login
+  150  gh auth login
+  151  git clone https://github.com/jefferyebose/week1
+  152  mkdir devops
+  153  cd devops
+  154  mlkdir week1
+  155  mkdir week1
+  156  cd week1
+  157  echo 'echo" hello devops week1"  hellow.sh
+  158  nano hellow.sh
+  159  git init
+  160  git ad hellow.sh
+  161  git add hellow.sh
+  162  git commit -m "first commit"
+  163  git  branch -m
+  164  git branch -m main
+  165  git remote add origin https://github.com/jefferyebose/week1
+  166  git push -u origin main
+  167  git remote set-url origin https://jefferyebose@github.com/jefferyebose/devopsWeek1.git
+  168  git remote -v
+  169  git config --global --unset credential.helper
+  170  rm -f ~/.git-credentials
+  171  git push -u origin main
+  172  tar xvf doc.tar
+  173  cd ~/docker-bash
+  174  ls
+  175  cat dockerfile
+  176  cd ~/docker-bash
+  177  ls
+  178  cat dockerfile
+  179  cat hellow.sh
+  180  docker build -t bash .
+  181  docker run -t bash
+  182  docker ps -a
+  183  cd ~/docker-your-bash
+  184  ls
+  185  cat > dockerfile <<'EOF'
+  186  FROM debian:latest
+  187  COPY urhellow.sh /
+  188  CMD [ "bash", "/urhellow.sh" ]
+  189  EOF
+  190  ls
+  191  cat dockerfile
+  192  docker build -t ur-bash .
+  193  docker run -t ur-bash
+  194  cd ~/docker-py2test
+  195  ls
+  196  docker run -t py2test
+  197  ls
+  198  cat > dockerfile <<’EOF’
+  199  FROM python:3
+  200  COPY main.py /
+  201  CMD [ “python”, “./main.py” ]
+  202  EOF
+  203  cat > dockerfile <<'EOF'
+  204  FROM python:3
+  205  COPY main.py /
+  206  CMD [ "python", "./main.py" ]
+  207  EOF
+  208  cat dockerfile
+  209  docker build -t py3test .
+  210  docker ps -a
+  211  cd ~
+  212  2. ```
+  213     docker run -it --name ubu ubuntu bash
+  214  cd ~
+  215  docker start ubu
+  216  docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+  217  docker exec -it cassandra-lab cqlsh
+  218  DESCRIBE CLUSTER;
+  219  docker ps -a
+  220  docker rm -f cassandra-lab
+  221  docker run --name cassandra-lab -p 9042:9042 -e MAX_HEAP_SIZE=512M -e HEAP_NEWSIZE=100M -d cassandra:latest
+  222  docker logs -f cassandra-lab
+  223  docker exec -it cassandra-lab cqlsh
+  224  docker logs -f cassandra-lab
+  225  docker exec -it cassandra-lab cqlsh
+  226  docker rm -f cassandra-lab
+  227  curl ifconfig.me
+  228  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  229  couchbase:latest
+  230  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  231  couchbase:latest
+  232  docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  233  docker ps -a
+  234  curl -I http://localhost:8080
+  235  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  236  curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8080/pools/default/buckets/travel-sample
+  237  curl -s -o /dev/null -w "%{http_code}\n" -u 'YOUR_USER:YOUR_PASSWORD' http://localhost:8080/pools/default/buckets/travel-sample
+  238  docker exec -it cb-lab couchbase-cli reset-admin-password --new-password password
+  239  curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8080/pools/default/buckets/travel-sample
+  240  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+  241  Administrator -P password --scope inventory --collection hotel
+  242  t [PROJECT_ID]`.
+  243  You can view your projects by running `gcloud projects list`.
+  244  aisejeff3@cloudshell:~$ docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  245  couchbase:latest
+  246  docker: 'docker run' requires at least 1 argument
+  247  Usage:  docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+  248  See 'docker run --help' for more information
+  249  -bash: couchbase:latest: command not found
+  250  t [PROJECT_ID]`.
+  251  You can view your projects by running `gcloud projects list`.
+  252  aisejeff3@cloudshell:~$ docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  253  couchbase:latest
+  254  docker: 'docker run' requires at least 1 argument
+  255  Usage:  docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+  256  See 'docker run --help' for more information
+  257  -bash: couchbase:latest: command not found
+  258  Welcome to Cloud Shell! Type "help" to get started.
+  259  To set your Cloud Platform project in this session use `gcloud config set project [PROJECT_ID]`.
+  260  You can view your projects by running `gcloud projects list`.
+  261  aisejeff3@cloudshell:~$ docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  262  couchbase:latest
+  263  docker: 'docker run' requires at least 1 argument
+  264  Usage:  docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+  265  See 'docker run --help' for more information
+  266  -bash: couchbase:latest: command not found
+  267  aisejeff3@cloudshell:~$ docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210
+  268  couchbase:latest
+  269  docker: 'docker run' requires at least 1 argument
+  270  Usage:  docker run [OPTIONS] IMAGE [COMMAND] [ARG...]
+  271  See 'docker run --help' for more information
+  272  -bash: couchbase:latest: command not found
+  273  aisejeff3@cloudshell:~$ docker run -d --name cb-lab -p 8080:8091 -p 8092-8096:8092-8096 -p 11210:11210 couchbase:latest
+  274  Unable to find image 'couchbase:latest' locally
+  275  latest: Pulling from library/couchbase
+  276  919b5d266cb8: Pull complete 
+  277  8e8df94085bf: Pull complete 
+  278  299da4b44b51: Pull complete 
+  279  ccbb904fbf94: Pull complete 
+  280  73035f06418a: Pull complete 
+  281  9c53ee838f7b: Pull complete 
+  282  7b8780bd8667: Pull complete 
+  283  25589f73b01f: Pull complete 
+  284  f1e3e8c615fc: Pull complete 
+  285  47012daedf65: Pull complete 
+  286  ac8505b2ca62: Pull complete 
+  287  4f4fb700ef54: Pull complete 
+  288  204dd6b27ed7: Download complete 
+  289  Digest: sha256:da4024e7845b928294a72b37ca4f150a9141a00d93b826cff52f4cff0e8f1b0e
+  290  Status: Downloaded newer image for couchbase:latest
+  291  86c03ce60dd87b0d2bc6366a5e3c0cc129e63f5aa120e6b8ed3b452eadeeae8a
+  292  aisejeff3@cloudshell:~$ docker ps -a
+  293  CONTAINER ID   IMAGE              COMMAND                  CREATED          STATUS          PORTS                    
+  294  86c03ce60dd8   couchbase:latest   "/entrypoint.sh couc…"   32 seconds ago   Up 30 seconds   8097/tcp, 9123/tcp, 0.0.0
+  295  .0:8092-8096->8092-8096/tcp, 11207/tcp, 11280/tcp, 0.0.0.0:11210->11210/tcp, 18091-18097/tcp, 0.0.0.0:8080->8091/tcp 
+  296  aisejeff3@cloudshell:~$ curl -I http://localhost:8080
+  297  HTTP/1.1 301 Moved Permanently
+  298  Cache-Control: no-cache,no-store,must-revalidate
+  299  Content-Length: 216
+  300  Content-Type: text/html
+  301  Date: Mon, 30 Nov 2026 16:53:30 GMT
+  302  Expires: Thu, 01 Jan 1970 00:00:00 GMT
+  303  Location: /ui/index.html
+  304  Pragma: no-cache
+  305  Server: Couchbase Server
+  306  X-Content-Type-Options: nosniff
+  307  X-Frame-Options: DENY
+  308  X-Permitted-Cross-Domain-Policies: none
+  309  X-XSS-Protection: 1; mode=block
+  310  aisejeff3@cloudshell:~$ docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel
+  311  Failed to bootstrap instance. libcouchbase error: LCB_ERR_AUTHENTICATION_FAILURE (206): Authentication error. Possibl
+  312  e reasons: incorrect authentication configuration, bucket doesn't exist or bucket may be hibernated.
+  313  aisejeff3@cloudshell:~$ curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8080/pools/default/buckets/travel-sample
+  314  401
+  315  aisejeff3@cloudshell:~$ curl -s -o /dev/null -w "%{http_code}\n" -u 'YOUR_USER:YOUR_PASSWORD' http://localhost:8080/pools/default/buckets/travel-sample
+  316  401
+  317  aisejeff3@cloudshell:~$ docker exec -it cb-lab couchbase-cli reset-admin-password --new-password password
+  318  SUCCESS: Administrator password changed
+  319  aisejeff3@cloudshell:~$ curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8080/pools/default/buckets/travel-sampl^C
+  320  aisejeff3@cloudshell:~$ curl -s -o /dev/null -w "%{http_code}\n" -u Administrator:password http://localhost:8080/pools/default/buckets/travel-sample
+  321  200
+  322  aisejeff3@cloudshell:~$ docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+  323  Administrator -P password --scope inventory --collection hotel
+  324  Option u requires argument
+  325  Usage:
+  326    get [OPTIONS...]
+  327  Retrieve items from the cluster
+  328     -P  --password                    Bucket password [Default='']
+  329     -u  --username                    Username [Default='']
+  330     -Z  --config-cache                Path to cached configuration [Default='']
+  331     -U  --spec                        Connection string [Default='couchbase://localhost/travel-sample']
+  332         --truststorepath               [Default='']
+  333         --certpath                    Path to server SSL certificate [Default='']
+  334         --keypath                     Path to client SSL private key [Default='']
+  335     -T  --timings                     Enable command timings [Default=FALSE]
+  336     -v  --verbose                     Set debugging output (specify multiple times for greater verbosity [Default=FALS
+  337  E]
+  338         --dump                        Dump verbose internal state after operations are done [Default=FALSE]
+  339     -y  --compress                    Turn on compression of outgoing data (second time to force compression) [Default
+  340  =FALSE]
+  341     -D  --cparam  <OPTION=VALUE>      Additional options for connection. Use -Dtimeout=SECONDS for KV operation time-
+  342                                       out [Default=]
+  343     -r  --replica                     Read from replica. Possible values are 'first': read from first available repl-
+  344                                       ica. 'all': read from all replicas, and <N>, where 0 < N < nreplicas [Default=''
+  345  ]
+  346     -e  --expiry                      Update the expiration time for the item [Default=0]
+  347         --scope                       Name of the collection scope [Default='_default']
+  348         --collection                  Name of the collection [Default='']
+  349     -d  --durability                  Durability level [Default='none']
+  350     -?  --help                        this message
+  351  -bash: Administrator: command not found
+  352  aisejeff3@cloudshell:~$ 
+  353  CB="-U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel"
+  354  inistrator -P password --scope inventory --collection hotel"
+  355  echo $CB
+  356  /travel-sample -u Administrator -P password --scope inventory --collection hotel
+  357  aisejeff3@cloudshell:~$ 
+  358  docker exec -it cb-lab cbc cat hotel_tallaght_01 $CB
+  359  docker exec -it cb-lab cbc cat hotel_tallaght_01 -U couchbase://localhost/travel-sample -u
+  360  Administrator -P password --scope inventory --collection hotel
+  361  docker exec -it cb-lab cbc cat hotel_tallaght_01 $CB
+  362  docker exec -i cb-lab cbc create hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}' $CB
+  363  docker exec -i cb-lab cbc upsert hotel_dublin_02 -V '{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}' $CB
+  364  echo $CB
+  365  CB="-U couchbase://localhost/travel-sample -u Administrator -P password --scope inventory --collection hotel"
+  366  J1='{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.2,"rooms_available":15}'
+  367  docker exec -i cb-lab cbc create hotel_dublin_02 -V "$J1" $CB
+  368  J2='{"type":"hotel","name":"Liffey View Inn","city":"Dublin","country":"Ireland","rating":4.4,"rooms_available":12}'
+  369  docker exec -i cb-lab cbc upsert hotel_dublin_02 -V "$J2" $CB
+  370  docker exec -i cb-lab cbc set hotel_dublin_02 -V "$J2" $CB
+  371  docker exec -it cb-lab cbc cat hotel_dublin_02 $CB
+  372  docker exec -i cb-lab cbc create hotel_dublin_02 -V "$J2" -M upsert $CB
+  373  docker exec -it cb-lab cbc cat hotel_dublin_02 $CB
+  374  J3='{"discount":"20%","valid_city":"Dublin"}'
+  375  docker exec -i cb-lab cbc create promo_dublin_flash -V "$J3" --expiry 60 $CB
+  376  docker exec -it cb-lab cbc cat promo_dublin_flash $CB
+  377  docker exec -it cb-lab cbc rm hotel_dublin_02 $CB
+  378  docker exec -it cb-lab cbc cat promo_dublin_flash $CB
+  379  docker exec -it cb-lab cbq -u Administrator -p password -s 'DELETE FROM `travel-sample`.inventory.hotel USE KEYS "hotel_dublin_02" RETURNING META().id;'
+  380  docker exec -it cb-lab cbc cat hotel_dublin_02 $CB
+  381  SELECT name, address FROM `travel-sample`.inventory.hotel WHERE city = "London" LIMIT 10;
+  382  docker exec -it cb-lab cbq -u Administrator -p password -s 'SELECT name FROM `travel-sample`.inventory.hotel WHERE city = "Dublin";'
+  383  gh --version
+  384  gh auth login
+  385  git auth setup-git
+  386  gh auth setup-git
+  387  git config --global user.name "jeffery ebose"
+  388  git config --global user.email "X00228337@mytudublin.ie"
+  389  gh api --method PUT repos/x00228337jeffery/lab6/collaborators/jefferyebose -f permission=push
+  390  gh api z/labb6/invitations
+  391  gh repo create lab9 --public --clone
+  392  cd ~/lab9
+  393  nano validate-data.sh
+  394  chmod +x validate-data.sh
+  395  bash validate-data.sh "pearse mccarthy" "0831122334"
+  396  bash validate-data.sh "pearse mccarthy" "08311223344"
+  397  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  398  g auth status
+  399  gh auth status
+  400  gh auth login
+  401  gh suth login
+  402  gh auth login
+  403  gh config --global user.name "x00228337jeffery"
+  404  git config --global user.name "jeffery ebose"
+  405  git config --global user.email "x00228337@mytudublin.ie"
+  406  gh auth refresh -s project
+  407  mkdir ~/lab9
+  408  gh auth status
+  409  git config --global user.name "jefferyebose"
+  410  git config --global user.email "jefferyebose@gmail.com"
+  411  gh auth login
+  412  gh auth refresh -s project
+  413  mkdir ~/lab9
+  414  cd ~/lab9
+  415  git init -b main
+  416  gh repo create lab9 --public --source=. --remote=origin
+  417  git remote remove origin
+  418  git remopte add origin  https://github.com/jefferyebose/lab9
+  419  git remote add origin https://github.com/jefferyebose/lab9.git
+  420  git remote add origin https://github.com/jefferyebose/lab9
+  421  git remote -v
+  422  nano validate-data.sh
+  423  bash validate-data.sh "pearse mccarthy" "0831122334"
+  424  bash validate-data.sh "pearse mccarthy" "08311223344"
+  425  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  426  nano validate-data.sh
+  427  bash validate-data.sh "pearse mccarthy" "0831122334"    # PASS
+  428  bash validate-data.sh "pearse mccarthy" "08311223344"   # FAIL
+  429  bash validate-data.sh "pearseT mccarthy" "0831122334"   # FAIL
+  430  bash validate-data.sh "pearse mccarthy" "0831122334"
+  431  nano validate-data.sh  
+  432  bash validate-data.sh "pearse mccarthy" "0831122334"
+  433  bash validate-data.sh "pearse mccarthy" "08311223344"
+  434  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  435  mkdir -p .github/workflows
+  436  nano .github/workflows/basictests.yml
+  437  git add .
+  438  git commit -m "add validate script and yaml"
+  439  git push -u origin main
+  440  git branch -M main          # rename master to main
+  441  git push -u origin main     # push to GitHub
+  442  gh issue list                 # shows the issue numbers
+  443  gh issue close 2              # create validate-data script
+  444  gh issue close 3              # create yaml test script
+  445  cd ~/lab9
+  446  git checkout -b test        # makes the test branch and switches to it
+  447  nano validate-data.sh
+  448  [200~git commit -am "max name length now 20"
+  449  git commit -am "max name length now 20"
+  450  git push -u origin test
+  451  nano .github/workflows/basictests.yml
+  452  git commit -am "run action on main and test branches"
+  453  git push
+  454  cd ~/lab9
+  455  history > history.txt       # save every command you've typed to a file
